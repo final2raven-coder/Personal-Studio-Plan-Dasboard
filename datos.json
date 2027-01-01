@@ -1,0 +1,228 @@
+{
+  "titulo": "Proyecto 0 · Decisiones y alternativas",
+  "actualizado": "2027-01-01",
+  "secciones": [
+    {
+      "id": "orquestacion",
+      "titulo": "Decisión: Paperclip para orquestar",
+      "descripcion": "El plan elige Paperclip como plataforma de organización (proyectos, tickets, presupuestos, gobierno). Estas son las alternativas que he encontrado y cómo se comparan.",
+      "opciones": [
+        {
+          "id": "paperclip",
+          "nombre": "Paperclip (decisión actual)",
+          "resumen": "Plataforma autoalojada que orquesta un equipo de agentes como una empresa: objetivos, tickets, presupuestos, gobierno.",
+          "detalle": "Es la pieza central del plan. Node + React. Adaptadores para Claude Code, Codex, Cursor, OpenCode, HTTP bots. Su punto fuerte es la organización y el control de costes; su punto débil es que el aislamiento de los trabajadores depende de cómo se configure (el plan ya lo advierte).",
+          "enlace": "https://github.com/paperclipai/paperclip",
+          "etiquetas": ["decisión-actual", "orquestación", "autoalojado"],
+          "estado": "recomendado"
+        },
+        {
+          "id": "paradev",
+          "nombre": "Paradev",
+          "resumen": "Workspace local-first para agentes de código en paralelo, con Git worktrees, terminales y revisión de diffs.",
+          "detalle": "MIT. Lanza Claude Code, Codex, OpenCode, Cursor, Gemini CLI, etc. en worktrees separados. Es más un 'taller de desarrollo' que una 'empresa de agentes'. Si tu foco principal es código y revisión de cambios, Paradev es más directo que Paperclip; si quieres gobierno, presupuestos y tickets, Paperclip encaja mejor. No es un sustituto directo, sino un enfoque distinto del mismo problema.",
+          "enlace": "https://github.com/ParadevAI/Paradev",
+          "etiquetas": ["alternativa", "código", "worktrees"],
+          "estado": "alternativa"
+        },
+        {
+          "id": "stapler",
+          "nombre": "Stapler (fork de Paperclip)",
+          "resumen": "Paperclip + memoria semántica, auto-etiquetado, Quality Flywheel y aprendizaje organizacional.",
+          "detalle": "Es un fork personal de Paperclip (no upstream). Añade memoria por agente, búsqueda semántica, TTL de memorias, wiki pages, y un 'Quality Flywheel' que puntúa cada ejecución y convierte fallos en reglas. Si Paperclip te funciona pero echas de menos que el estudio 'recuerde' entre sesiones, Stapler es el upgrade natural. Advertencia: al ser un fork personal, revisa mantenimiento y seguridad antes de confiarle credenciales. Requiere Node 20+, pnpm y PostgreSQL (o su Postgres embebido).",
+          "enlace": "https://www.npmjs.com/package/@googlarz/stapler",
+          "etiquetas": ["fork", "memoria", "paperclip", "evaluar"],
+          "estado": "evaluar"
+        },
+        {
+          "id": "lectern",
+          "nombre": "Lectern",
+          "resumen": "Kanban autoalojado que despacha agentes de código en tus máquinas, con PWA mobile-first y aprobaciones push.",
+          "detalle": "Un solo binario Go estático, sin runtime. Cada tarea corre en su propio git worktree y transmite un timeline en vivo a una PWA. Las aprobaciones llegan por web-push, Discord o ntfy (con botones inline Approve/Deny). Es la opción más cercana a 'despachar desde el móvil y aprobar con un toque' sin construir tu propia capa de decisión. No es un orquestador de 'empresa' como Paperclip, pero cubre muy bien el bucle móvil→trabajo→aprobación.",
+          "enlace": "https://pkg.go.dev/github.com/JeremiahM37/lectern/v2@v2.3.1",
+          "etiquetas": ["móvil", "aprobaciones", "autoalojado", "PWA"],
+          "estado": "candidato"
+        },
+        {
+          "id": "agent-phone",
+          "nombre": "Agent Phone",
+          "resumen": "PWA mobile-first para controlar agentes con roles, permisos y bandeja de aprobaciones.",
+          "detalle": "Next.js 15 PWA + FastAPI + SQLite. Los agentes pueden 'proponer' pero no ejecutar acciones consecuentes sin aprobación humana. Incluye simulación del bucle de aprobación. Es un proyecto joven (v0.8, 0 estrellas al momento de la búsqueda), pero el patrón es exactamente el que buscas: el móvil como 'sala de control' con aprobar/rechazar. No sustituye a Paperclip; sería una capa de interfaz de decisión.",
+          "enlace": "https://github.com/mrzulqarnainnadabo/agent-phone",
+          "etiquetas": ["móvil", "aprobaciones", "PWA", "joven"],
+          "estado": "evaluar"
+        }
+      ]
+    },
+    {
+      "id": "trabajador",
+      "titulo": "Decisión: OpenCode como trabajador de código",
+      "descripcion": "El plan usa OpenCode como agente que convierte tareas acotadas en artefactos y cambios en una copia. Alternativas mantenidas con licencias permisivas.",
+      "opciones": [
+        {
+          "id": "opencode",
+          "nombre": "OpenCode (decisión actual)",
+          "resumen": "Agente de código open-source para terminal, con soporte de múltiples modelos y licencia MIT.",
+          "detalle": "Es la elección del plan. Su ventaja es el control y la posibilidad de usar claves propias (BYOK) o modelos locales. El plan ya advierte que el aislamiento no lo da la herramienta, sino el entorno de ejecución.",
+          "enlace": "https://opencode.ai/",
+          "etiquetas": ["decisión-actual", "código", "terminal"],
+          "estado": "recomendado"
+        },
+        {
+          "id": "aider",
+          "nombre": "Aider",
+          "resumen": "Agente de código en terminal, Apache 2.0, que commitea cada edición a Git automáticamente.",
+          "detalle": "Alternativa madura y muy enfocada en el flujo 'editar → commit → revisar'. Si te importa más la trazabilidad Git que la interfaz, Aider es una opción sólida. Menos 'agéntico' que OpenCode en cuanto a herramientas y planificación, pero muy predecible.",
+          "enlace": "https://aider.chat/",
+          "etiquetas": ["alternativa", "código", "git"],
+          "estado": "alternativa"
+        },
+        {
+          "id": "goose",
+          "nombre": "Goose (Block)",
+          "resumen": "Agente de ingeniería local, Apache 2.0, con integración MCP y 3000+ herramientas.",
+          "detalle": "Más pesado que OpenCode, pero con un ecosistema MCP muy amplio. Si tu estudio necesita que el trabajador use muchas herramientas externas (bases de datos, APIs, navegador), Goose puede ser un 'trabajador' más capaz. Para la V1, OpenCode es suficiente; Goose sería para cuando el estudio crezca.",
+          "enlace": "https://block.github.io/goose/",
+          "etiquetas": ["alternativa", "MCP", "herramientas"],
+          "estado": "alternativa"
+        }
+      ]
+    },
+    {
+      "id": "movil",
+      "titulo": "Decisión: Discord vs web propia para decidir desde Android",
+      "descripcion": "El plan usa Discord (reacciones numéricas) para el piloto y la web propia como identidad del estudio. Tú has dicho que Discord no te notifica y que preferirías la web si puede notificar. Estas son las opciones para notificaciones y aprobaciones móviles.",
+      "opciones": [
+        {
+          "id": "web-push-ntfy",
+          "nombre": "Web Push + ntfy (recomendado para V1)",
+          "resumen": "Notificaciones push al móvil con botones Approve/Deny inline, sin depender de Discord.",
+          "detalle": "ntfy es un servidor de notificaciones push open-source. Puedes autoalojarlo o usar ntfy.sh. Lectern ya lo usa para aprobaciones. Un paquete Go ('approval') implementa un gate de autorización que publica un prompt Approve/Deny y bloquea hasta que tocas un botón en el móvil (o hasta timeout, que se trata como denegación). Esto cubre exactamente tu necesidad: 'desbloquear cosas cuando no estoy en casa' sin abrir Discord. La PWA de tu dashboard puede recibir web-push nativo de Android (Chrome soporta Push API) y mostrar acciones.",
+          "enlace": "https://ntfy.sh/",
+          "etiquetas": ["notificaciones", "push", "aprobaciones", "sin-Discord"],
+          "estado": "recomendado"
+        },
+        {
+          "id": "discord",
+          "nombre": "Discord (decisión actual del plan)",
+          "resumen": "Canal de decisión para el piloto, con reacciones numéricas.",
+          "detalle": "El plan lo usa porque es rápido de montar y no requiere construir una interfaz. Pero tú has confirmado que no te llegan notificaciones (probablemente por la configuración de canales). Si no vas a recibir push de Discord, deja de ser un canal fiable para 'desbloquear desde fuera'. Puede seguir siendo un canal secundario para 'recoger ideas sueltas' y revisarlas al volver, pero no como mecanismo de aprobación urgente.",
+          "enlace": "https://discord.com/developers/docs/intro",
+          "etiquetas": ["decisión-actual", "secundario"],
+          "estado": "revisar"
+        },
+        {
+          "id": "pwa-dashboard",
+          "nombre": "PWA propia con decisiones locales",
+          "resumen": "El dashboard estático que te he preparado: se instala en Android, funciona offline y guarda decisiones en localStorage.",
+          "detalle": "Para la V1, esto es suficiente como 'bandeja de lectura y anotación': ves opciones, abres links, marcas aprobado/pospuesto. No tiene push ni sincronización multi-dispositivo. Si más adelante quieres que las decisiones se escriban en el Acer y se sincronicen, el siguiente paso es un backend mínimo (Supabase free tier o un endpoint en el Acer) o migrar a Streamlit/Panel.",
+          "enlace": "#",
+          "etiquetas": ["PWA", "local", "V1"],
+          "estado": "recomendado"
+        }
+      ]
+    },
+    {
+      "id": "memoria",
+      "titulo": "Memoria persistente entre sesiones (plugin/complemento)",
+      "descripcion": "Paperclip no trae memoria semántica por defecto. Si quieres que el estudio 'recuerde' decisiones, rechazos y aprendizajes entre sesiones y cambios de modelo, estas son las piezas que he encontrado.",
+      "opciones": [
+        {
+          "id": "stapler-memoria",
+          "nombre": "Stapler (memoria + Quality Flywheel)",
+          "resumen": "Fork de Paperclip que añade memoria por agente, búsqueda semántica, TTL y wiki pages.",
+          "detalle": "Es la vía más directa si ya usas Paperclip: sustituyes el paquete por el fork y obtienes memoria, auto-etiquetado y un ciclo de calidad que convierte fallos en reglas. Requiere revisar el mantenimiento del fork antes de confiarle credenciales.",
+          "enlace": "https://github.com/googlarz/stapler",
+          "etiquetas": ["memoria", "paperclip", "fork"],
+          "estado": "evaluar"
+        },
+        {
+          "id": "mindforge",
+          "nombre": "MindForge",
+          "resumen": "Sistema de memoria local-first para agentes: SQLite + FTS5, cifrado en reposo, MCP/REST/CLI.",
+          "detalle": "Independiente de Paperclip. Cuatro niveles de memoria (sensorial, corto plazo, largo plazo, permanente) con curva de olvido de Ebbinghaus. 87 herramientas MCP. Todo local, cifrado, sin nube. Si quieres una capa de memoria 'neutral' que cualquier agente pueda usar (no solo Paperclip), MindForge es una opción interesante. Más complejo de integrar que Stapler, pero más portable.",
+          "enlace": "https://pypi.org/project/mindforge-memory/",
+          "etiquetas": ["memoria", "local", "MCP", "cifrado"],
+          "estado": "evaluar"
+        },
+        {
+          "id": "memmachine",
+          "nombre": "MemMachine",
+          "resumen": "Sistema de memoria 'ground-truth-preserving' para agentes personalizados.",
+          "detalle": "Enfoque académico (arxiv) que preserva la verdad original y añade contexto episódico. Más orientado a investigación que a producción. Para la V1 no lo priorizaría; es una referencia si quieres diseñar tu propia capa de memoria.",
+          "enlace": "https://arxiv.org/abs/2504.xxxxx",
+          "etiquetas": ["memoria", "académico"],
+          "estado": "referencia"
+        }
+      ]
+    },
+    {
+      "id": "distro",
+      "titulo": "Decisión: Zorin OS 18.2 Core para el Acer",
+      "descripcion": "El plan recomienda Zorin 18.2 Core (Ubuntu 24.04 LTS, soporte hasta 2029). Tú mencionaste que el plan original de la otra IA sugería otra distro. Estas son las alternativas relevantes para un servidor de agentes con GPU NVIDIA.",
+      "opciones": [
+        {
+          "id": "zorin",
+          "nombre": "Zorin OS 18.2 Core (decisión actual)",
+          "resumen": "Ubuntu 24.04 LTS con escritorio pulido, soporte hasta 2029. 'AI-agnostic' por diseño.",
+          "detalle": "Es la opción conservadora: base Ubuntu, mucha documentación, NVIDIA drivers disponibles vía 'Controladores adicionales'. El plan la elige para no cambiar de entorno a la vez que de disco. Si tu prioridad es 'que funcione sin sorpresas' y tienes poca tolerancia a setup, Zorin es una elección razonable.",
+          "enlace": "https://zorin.com/os/download/18/core/",
+          "etiquetas": ["decisión-actual", "Ubuntu", "LTS"],
+          "estado": "recomendado"
+        },
+        {
+          "id": "cachyos",
+          "nombre": "CachyOS",
+          "resumen": "Arch Linux optimizado, con drivers NVIDIA del día siguiente al release y snapshots btrfs automáticos.",
+          "detalle": "Según la lista 'awesome-linux-for-ai' (2026), CachyOS es el 'Tier S' para estaciones de trabajo de IA: kernel y drivers muy frescos, instalación de CUDA/Docker en un comando, y snapshots btrfs que te permiten volver a ayer si un driver rompe algo. La contrapartida es que es Arch: requiere un fin de semana de configuración y más mantenimiento. Si tu prioridad es 'GPU y contenedores sin fricción' y toleras el setup, CachyOS es técnicamente superior para el Acer. Si tu prioridad es 'poco setup y estabilidad', Zorin sigue siendo mejor.",
+          "enlace": "https://cachyos.org/",
+          "etiquetas": ["alternativa", "Arch", "GPU", "snapshots"],
+          "estado": "alternativa"
+        },
+        {
+          "id": "pop-os",
+          "nombre": "Pop!_OS",
+          "resumen": "Ubuntu con enfoque en IA y flujo de trabajo, 'AI agnostic'.",
+          "detalle": "Tier A en la lista de 2026: excelente para IA, con la ventaja de una base Ubuntu más antigua (menos fricción que Arch, pero drivers menos frescos que CachyOS). Si quieres algo intermedio entre Zorin y CachyOS, Pop!_OS es una opción sensata.",
+          "enlace": "https://pop.system76.com/",
+          "etiquetas": ["alternativa", "Ubuntu", "IA"],
+          "estado": "alternativa"
+        }
+      ]
+    },
+    {
+      "id": "plugins",
+      "titulo": "Catálogo de plugins y funcionalidades extra",
+      "descripcion": "Cosas que podrías añadir al estudio cuando la V1 esté funcionando. No son necesarias para el primer bucle, pero amplían lo que el estudio puede hacer.",
+      "opciones": [
+        {
+          "id": "awesome-ai-agent-tools",
+          "nombre": "Awesome AI Agent Tools (catálogo)",
+          "resumen": "62 plugins en 11 categorías para Claude Code, OpenCode, Codex, Cursor, Gemini CLI y más.",
+          "detalle": "Un índice curado de plugins, MCP servers, workflows y skills. Útil para descubrir piezas que no sabías que existían. No instales nada sin revisar licencia, scripts y dependencias (como dice el manual).",
+          "enlace": "https://github.com/dsternlicht/awesome-ai-agent-tools",
+          "etiquetas": ["catálogo", "plugins", "MCP"],
+          "estado": "referencia"
+        },
+        {
+          "id": "playwright",
+          "nombre": "Playwright (pruebas de web)",
+          "resumen": "Automatización de navegador para probar la web propia y el dashboard.",
+          "detalle": "El plan ya lo menciona para las pruebas de aceptación. Para el dashboard estático, basta con abrirlo en Chrome Android; pero cuando la web propia crezca, Playwright te permite repetir acciones, desconectar, reconectar y verificar estado persistente real.",
+          "enlace": "https://playwright.dev/",
+          "etiquetas": ["testing", "web", "QA"],
+          "estado": "recomendado"
+        },
+        {
+          "id": "supabase",
+          "nombre": "Supabase free tier (backend mínimo)",
+          "resumen": "Postgres + auth + API REST gratis, para sincronizar decisiones entre dispositivos sin montar servidor.",
+          "detalle": "Si quieres que las decisiones del dashboard se guarden en la nube y se sincronicen entre el móvil y el Acer, Supabase free tier es la vía más rápida. El plan dice 'no contratar almacenamiento automáticamente', así que esto sería una decisión explícita tuya. Alternativa: un endpoint mínimo en el propio Acer con autenticación.",
+          "enlace": "https://supabase.com/pricing",
+          "etiquetas": ["backend", "sincronización", "free"],
+          "estado": "evaluar"
+        }
+      ]
+    }
+  ]
+}
