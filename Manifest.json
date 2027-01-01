@@ -1,0 +1,11 @@
+{
+  "name": "Proyecto 0 · Decisiones",
+  "short_name": "P0 Decisiones",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }
+  ]
+}
