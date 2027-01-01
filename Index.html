@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Proyecto 0 · Decisiones</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f172a">
+<style>
+  :root{ color-scheme: light dark; --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; }
+  @media (prefers-color-scheme: light){ :root{ --bg:#f1f5f9; --card:#ffffff; --text:#0f172a; --muted:#475569; --accent:#0284c7; } }
+  *{ box-sizing:border-box; }
+  body{ margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; padding-bottom:4rem; }
+  header{ padding:1rem 1rem .5rem; position:sticky; top:0; background:var(--bg); z-index:2; border-bottom:1px solid color-mix(in srgb, var(--muted) 25%, transparent); }
+  h1{ font-size:1.25rem; margin:0 0 .25rem; }
+  .meta{ font-size:.8rem; color:var(--muted); }
+  main{ padding:1rem; max-width:720px; margin:0 auto; }
+  section{ margin-bottom:2rem; }
+  h2{ font-size:1.05rem; margin:0 0 .25rem; }
+  .desc{ font-size:.9rem; color:var(--muted); margin:0 0 .75rem; }
+  .card{ background:var(--card); border-radius:14px; padding:1rem; margin-bottom:.75rem; box-shadow:0 1px 3px rgba(0,0,0,.15); }
+  .card h3{ font-size:1rem; margin:0 0 .25rem; }
+  .resumen{ font-size:.9rem; margin:0 0 .5rem; }
+  details{ margin:.5rem 0; }
+  summary{ cursor:pointer; font-size:.85rem; color:var(--accent); }
+  .detalle{ font-size:.85rem; color:var(--muted); margin:.5rem 0 0; }
+  .tags{ display:flex; flex-wrap:wrap; gap:.35rem; margin:.5rem 0; }
+  .tag{ font-size:.7rem; padding:.15rem .45rem; border-radius:999px; background:color-mix(in srgb, var(--accent) 18%, transparent); color:var(--accent); }
+  .estado{ font-size:.7rem; font-weight:600; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+  a.enlace{ display:inline-block; margin-top:.5rem; font-size:.85rem; color:var(--accent); word-break:break-all; }
+  .acciones{ display:flex; gap:.5rem; margin-top:.75rem; flex-wrap:wrap; }
+  button{ flex:1 1 auto; min-width:120px; border:0; border-radius:10px; padding:.6rem .8rem; font-size:.85rem; font-weight:600; cursor:pointer; background:var(--accent); color:#0f172a; }
+  button.secundario{ background:transparent; color:var(--accent); border:1px solid var(--accent); }
+  button:active{ transform:scale(.98); }
+  .registro{ margin-top:1rem; font-size:.8rem; color:var(--muted); }
+  .vacio{ text-align:center; color:var(--muted); padding:2rem 1rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="titulo">Cargando…</h1>
+  <div class="meta" id="meta"></div>
+</header>
+<main id="app"></main>
+<div class="registro" id="registro"></div>
+
+<script>
+const STORAGE_KEY = 'p0_decisiones_v1';
+let datos = null;
+let decisiones = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+
+async function cargar(){
+  const res = await fetch('datos.json', {cache:'no-store'});
+  datos = await res.json();
+  document.getElementById('titulo').textContent = datos.titulo;
+  document.getElementById('meta').textContent = 'Actualizado: ' + datos.actualizado;
+  render();
+}
+
+function render(){
+  const app = document.getElementById('app');
+  app.innerHTML = '';
+  if(!datos.secciones || !datos.secciones.length){
+    app.innerHTML = '<p class="vacio">Sin secciones todavía. Añade contenido en datos.json.</p>';
+    return;
+  }
+  for(const sec of datos.secciones){
+    const section = document.createElement('section');
+    const h2 = document.createElement('h2');
+    h2.textContent = sec.titulo;
+    section.appendChild(h2);
+    if(sec.descripcion){
+      const p = document.createElement('p');
+      p.className = 'desc';
+      p.textContent = sec.descripcion;
+      section.appendChild(p);
+    }
+    for(const op of (sec.opciones || [])){
+      section.appendChild(crearCard(op));
+    }
+    app.appendChild(section);
+  }
+  renderRegistro();
+}
+
+function crearCard(op){
+  const card = document.createElement('article');
+  card.className = 'card';
+  const h3 = document.createElement('h3');
+  h3.textContent = op.nombre;
+  card.appendChild(h3);
+
+  if(op.estado){
+    const estado = document.createElement('div');
+    estado.className = 'estado';
+    estado.textContent = op.estado;
+    card.appendChild(estado);
+  }
+
+  const resumen = document.createElement('p');
+  resumen.className = 'resumen';
+  resumen.textContent = op.resumen;
+  card.appendChild(resumen);
+
+  if(op.etiquetas && op.etiquetas.length){
+    const tags = document.createElement('div');
+    tags.className = 'tags';
+    for(const t of op.etiquetas){
+      const span = document.createElement('span');
+      span.className = 'tag';
+      span.textContent = t;
+      tags.appendChild(span);
+    }
+    card.appendChild(tags);
+  }
+
+  if(op.detalle){
+    const details = document.createElement('details');
+    const summary = document.createElement('summary');
+    summary.textContent = 'Ver detalle';
+    details.appendChild(summary);
+    const det = document.createElement('p');
+    det.className = 'detalle';
+    det.textContent = op.detalle;
+    details.appendChild(det);
+    card.appendChild(details);
+  }
+
+  if(op.enlace){
+    const a = document.createElement('a');
+    a.className = 'enlace';
+    a.href = op.enlace;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = op.enlace;
+    card.appendChild(a);
+  }
+
+  const acciones = document.createElement('div');
+  acciones.className = 'acciones';
+  const actual = decisiones[op.id];
+
+  const btnAprobar = document.createElement('button');
+  btnAprobar.textContent = actual === 'aprobada' ? '✓ Aprobada' : 'Aprobar';
+  btnAprobar.onclick = () => registrarDecision(op.id, 'aprobada');
+  acciones.appendChild(btnAprobar);
+
+  const btnPosponer = document.createElement('button');
+  btnPosponer.className = 'secundario';
+  btnPosponer.textContent = actual === 'pospuesta' ? '⏸ Pospuesta' : 'Posponer';
+  btnPosponer.onclick = () => registrarDecision(op.id, 'pospuesta');
+  acciones.appendChild(btnPosponer);
+
+  card.appendChild(acciones);
+  return card;
+}
+
+function registrarDecision(id, valor){
+  decisiones[id] = valor;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(decisiones));
+  render();
+}
+
+function renderRegistro(){
+  const reg = document.getElementById('registro');
+  const entradas = Object.entries(decisiones);
+  if(!entradas.length){ reg.textContent = 'Sin decisiones registradas todavía.'; return; }
+  reg.innerHTML = '<strong>Decisiones registradas:</strong><br>' +
+    entradas.map(([id, v]) => `· ${id}: <b>${v}</b>`).join('<br>');
+}
+
+// Export/import manual de decisiones (para copiar entre dispositivos)
+window.exportarDecisiones = () => {
+  const blob = new Blob([JSON.stringify(decisiones, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'decisiones-p0.json';
+  a.click();
+};
+
+cargar().catch(e => {
+  document.getElementById('app').innerHTML =
+    '<p class="vacio">No se pudo cargar datos.json. ¿Estás sirviendo el archivo por HTTP y no como file://?</p>';
+  console.error(e);
+});
+</script>
+</body>
+</html>
